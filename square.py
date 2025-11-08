@@ -10,7 +10,7 @@ def area(a):
 
 def perimeter(a):
     """
-ы
+
     :param a: длина стороны
     :return: периметр квадрата
     """
