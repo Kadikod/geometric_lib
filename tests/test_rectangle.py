@@ -2,6 +2,8 @@ import unittest
 from rectangle import perimeter, area
 
 class RectangleTestCase(unittest.TestCase):
+    # Testing area function with zero and edge cases
+
     def test_area_zero(self):
         res = area(0, 0)
         self.assertEqual(res, 0)
@@ -30,6 +32,7 @@ class RectangleTestCase(unittest.TestCase):
         res = area(5000, 8)
         self.assertEqual(res, 40000)
 
+    # Testing area with negative side values
     def test_area_negative_1(self):
         res = area(-10, 2)
         self.assertEqual(res, -20)
@@ -46,6 +49,7 @@ class RectangleTestCase(unittest.TestCase):
         res = area(-5000, -8)
         self.assertEqual(res, 40000)
 
+    # Testing area with floating-point side values
     def test_area_float_1(self):
         res = area(0.5, 8)
         self.assertEqual(res, 4)
@@ -61,7 +65,9 @@ class RectangleTestCase(unittest.TestCase):
     def test_area_float_4(self):
         res = area(0.0, 5)
         self.assertEqual(res, 0.0)
-#Area ends
+
+    # Testing perimeter function with various inputs
+
     def test_perimeter_zero(self):
         res = perimeter(0, 0)
         self.assertEqual(res, 0)
@@ -82,6 +88,7 @@ class RectangleTestCase(unittest.TestCase):
         res = perimeter(2, 4)
         self.assertEqual(res, 12)
 
+    # Testing perimeter with negative side values
     def test_perimeter_negative_1(self):
         res = perimeter(-3, -4)
         self.assertEqual(res, -14)
@@ -98,6 +105,7 @@ class RectangleTestCase(unittest.TestCase):
         res = perimeter(-10, -10)
         self.assertEqual(res, -40)
 
+    # Testing perimeter with floating-point side values
     def test_perimeter_float_1(self):
         res = perimeter(0.3, 0.4)
         self.assertEqual(res, 1.4)

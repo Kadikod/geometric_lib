@@ -2,6 +2,8 @@ import unittest
 from square import perimeter, area
 
 class SquareTestCase(unittest.TestCase):
+    # Testing area function with various inputs
+
     def test_area_zero(self):
         res = area(0)
         self.assertEqual(res, 0)
@@ -22,6 +24,7 @@ class SquareTestCase(unittest.TestCase):
         res = area(8)
         self.assertEqual(res, 64)
 
+    # Testing area with negative side values
     def test_area_negative_1(self):
         res = area(-10)
         self.assertEqual(res, 100)
@@ -38,6 +41,7 @@ class SquareTestCase(unittest.TestCase):
         res = area(-8)
         self.assertEqual(res, 64)
 
+    # Testing area with floating-point side values
     def test_area_float_1(self):
         res = area(0.5)
         self.assertEqual(res, 0.25)
@@ -53,7 +57,9 @@ class SquareTestCase(unittest.TestCase):
     def test_area_float_4(self):
         res = area(0.0)
         self.assertEqual(res, 0.0)
-#Area ends
+
+    # Testing perimeter function with various inputs
+
     def test_perimeter_zero(self):
         res = perimeter(0)
         self.assertEqual(res, 0)
@@ -74,6 +80,7 @@ class SquareTestCase(unittest.TestCase):
         res = perimeter(5)
         self.assertEqual(res, 20)
 
+    # Testing perimeter with negative side values
     def test_perimeter_negative_1(self):
         res = perimeter(-3)
         self.assertEqual(res, -12)
@@ -90,6 +97,7 @@ class SquareTestCase(unittest.TestCase):
         res = perimeter(-1000)
         self.assertEqual(res, -4000)
 
+    # Testing perimeter with floating-point side values
     def test_perimeter_float_1(self):
         res = perimeter(0.3)
         self.assertEqual(res, 1.2)

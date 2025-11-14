@@ -3,6 +3,8 @@ from math import pi as pi
 from circle import perimeter, area
 
 class CircleTestCase(unittest.TestCase):
+    # Testing area function with various inputs
+
     def test_area_zero(self):
         res = area(0)
         self.assertEqual(res, 0)
@@ -23,6 +25,7 @@ class CircleTestCase(unittest.TestCase):
         res = area(3000)
         self.assertEqual(res, 9000000 * pi)
 
+    # Testing area with negative radius values
     def test_area_negative_1(self):
         res = area(-10)
         self.assertEqual(res, 100 * pi)
@@ -39,6 +42,7 @@ class CircleTestCase(unittest.TestCase):
         res = area(-8)
         self.assertEqual(res, 64 * pi)
 
+    # Testing area with floating-point radius values
     def test_area_float_1(self):
         res = area(0.5)
         self.assertEqual(res, 0.25 * pi)
@@ -54,7 +58,9 @@ class CircleTestCase(unittest.TestCase):
     def test_area_float_4(self):
         res = area(0.0)
         self.assertEqual(res, 0.0)
-#Area ends
+
+    # Testing perimeter function with various inputs
+
     def test_perimeter_zero(self):
         res = perimeter(0)
         self.assertEqual(res, 0)
@@ -75,6 +81,7 @@ class CircleTestCase(unittest.TestCase):
         res = perimeter(4)
         self.assertEqual(res, 8 * pi)
 
+    # Testing perimeter with negative radius values
     def test_perimeter_negative_1(self):
         res = perimeter(-3)
         self.assertEqual(res, -6 * pi)
@@ -91,6 +98,7 @@ class CircleTestCase(unittest.TestCase):
         res = perimeter(-1000)
         self.assertEqual(res, -2000 * pi)
 
+    # Testing perimeter with floating-point radius values
     def test_perimeter_float_1(self):
         res = perimeter(0.3)
         self.assertEqual(res, 0.6 * pi)

@@ -3,6 +3,8 @@ from triangle import perimeter, area
 
 
 class TriangleTestCase(unittest.TestCase):
+    # Testing area function with base and height inputs
+
     def test_area_zero(self):
         res = area(0, 0)
         self.assertEqual(res, 0)
@@ -31,6 +33,7 @@ class TriangleTestCase(unittest.TestCase):
         res = area(5000, 8)
         self.assertEqual(res, 20000)
 
+    # Testing area with negative base/height values
     def test_area_negative_1(self):
         res = area(-10, 2)
         self.assertEqual(res, -10)
@@ -47,6 +50,7 @@ class TriangleTestCase(unittest.TestCase):
         res = area(-5000, -8)
         self.assertEqual(res, 20000)
 
+    # Testing area with floating-point base/height values
     def test_area_float_1(self):
         res = area(0.5, 8)
         self.assertEqual(res, 2)
@@ -62,7 +66,9 @@ class TriangleTestCase(unittest.TestCase):
     def test_area_float_4(self):
         res = area(0.0, 0.0)
         self.assertEqual(res, 0.0)
-#Area ends
+
+    # Testing perimeter function with three side inputs
+
     def test_perimeter_zero(self):
         res = perimeter(0, 0, 0)
         self.assertEqual(res, 0)
@@ -83,6 +89,7 @@ class TriangleTestCase(unittest.TestCase):
         res = perimeter(0, 0, 4)
         self.assertEqual(res, 4)
 
+    # Testing perimeter with negative side values
     def test_perimeter_negative_1(self):
         res = perimeter(-3, -4, -5)
         self.assertEqual(res, -12)
@@ -99,6 +106,7 @@ class TriangleTestCase(unittest.TestCase):
         res = perimeter(-1000, -1000, -1000)
         self.assertEqual(res, -3000)
 
+    # Testing perimeter with floating-point side values
     def test_perimeter_float_1(self):
         res = perimeter(0.3, 0.4, 0.5)
         self.assertEqual(res, 1.2)
