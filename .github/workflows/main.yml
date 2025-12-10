@@ -1,1 +1,33 @@
+name: RunUnitTests
 
+on:
+  push:
+    branches:
+      - main
+      - new_features_504455
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: [3.8]
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v2
+
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run Unit Tests
+        run: |
+          python circle.py
+          python rectangle.py
+          square.py
+          triangle.py
+        continue-on-error: true
